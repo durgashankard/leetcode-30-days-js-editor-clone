@@ -1,0 +1,574 @@
+<!-- Leetcode home Page -->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create a Leetcode javascript 30 Days problem</title>
+    <!-- <link rel="stylesheet" href="../node_modules/bootstrap-icons/font/bootstrap-icons.css"> -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+    <style>
+        body {
+            padding: 0;
+            margin: 0;
+        }
+
+        header {
+            background-color: black;
+            color: white;
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 18px;
+            border: 1px;
+            padding: 15px;
+            font-family: Arial, Helvetica, sans-serif;
+            font-weight: 400;
+
+        }
+
+        .bi-sign-intersection-side {
+            color: orangered;
+            border-right: 1px solid rgb(128, 253, 19);
+            margin-right: 5px;
+            padding: 7px;
+        }
+
+        .bi-javascript {
+            background-color: rgba(102, 138, 30, 0.5);
+            border: 1px;
+            padding: 2px;
+            border-radius: 2px;
+            margin: 3px;
+
+        }
+
+        .row-1 span {
+            margin-right: 6px;
+        }
+
+        .row-2 {
+            margin-right: 5px;
+
+        }
+
+        .row-2 span {
+            background-color: rgba(85, 85, 84, 0.5);
+            padding: 5px;
+            border-radius: 7px;
+        }
+
+        .submit {
+            color: sandybrown;
+            font-size: 15px;
+            margin: 3px;
+        }
+
+        .bi-stars {
+            color: blueviolet;
+        }
+
+        .row-3 {
+            margin-right: 0px;
+        }
+
+        .row-3 span {
+            margin-right: 12px;
+        }
+
+        .bi-stopwatch {
+            background-color: rgb(94, 14, 30);
+            padding: 5px;
+            border-radius: 3px;
+            color: blueviolet;
+        }
+
+        .login {
+            color: gray;
+            font-size: 14px;
+        }
+
+        .premium {
+            background-color: rgb(57, 38, 32);
+            color: rgb(204, 251, 109);
+            border-radius: 5px;
+            padding: 5px;
+            font-size: 14px;
+        }
+
+        body {
+            background-color: rgb(22, 8, 4);
+            color: white;
+        }
+
+        .fullscreen {
+            display: grid;
+            grid-template-columns: 6fr 6fr;
+            grid-gap: 8px;
+            margin: 15px;
+            background-color: rgba(244, 194, 194, 0.5);
+            border: 1px solid white;
+            padding: 10px;
+            border-top-left-radius: 8px;
+            border-top-right-radius: 8px;
+            margin-top: 0px;
+            line-height: 30px;
+        }
+
+        .body-header-1 {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            padding: 10px;
+            background-color: rgb(49, 46, 46);
+            position: sticky;
+            top: 0px;
+        }
+
+
+        .body-header-2 {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            margin-top: 1px;
+            background-color: rgb(49, 46, 46);
+            padding: 10px;
+            position: sticky;
+            top: 0px;
+        }
+
+        .body-header-1 span {
+            padding: 0px;
+            margin-right: 5px;
+        }
+
+
+        .body-header-2 span {
+            padding: 2px;
+            margin-right: 5px;
+        }
+
+        .bi-file-text {
+            color: blueviolet;
+            /* padding-right: 2px; */
+        }
+
+        .description {
+            font-weight: bold;
+            /* border-right: 1px solid rgb(232, 173, 63); */
+        }
+
+        .bi-book {
+            color: green;
+        }
+
+        .editorial {
+            color: gray;
+            /* border-right: 1px solid rgb(232, 173, 63); */
+        }
+
+        .bi-flask {
+            color: blueviolet;
+        }
+
+        .solutions {
+            color: gray;
+            /* border-right: 1px solid rgb(232, 173, 63); */
+
+        }
+
+        .bi-clock-history {
+            color: blueviolet;
+        }
+
+        .submissions {
+            color: gray;
+        }
+
+        .bi-code-slash {
+            color: green;
+        }
+
+        .code {
+            font-weight: bold;
+        }
+
+        .bline {
+            margin: 5px;
+            color: green;
+        }
+
+        .screen-1 {
+            height: 650px;
+            overflow: auto;
+            /* width: 640px; */
+            background-color: rgb(44, 35, 35);
+            border-radius: 5px;
+
+        }
+
+        .screen-2-1 {
+            height: 500px;
+            /* width: 740px; */
+            background-color: rgb(44, 35, 35);
+            overflow: auto;
+            border: 1px solid gray;
+            border-radius: 5px;
+        }
+
+        .screen-2-2 {
+            height: 142px;
+            background-color: rgb(44, 35, 35);
+            overflow: auto;
+            border: 1px solid gray;
+            border-radius: 10px;
+            margin-top: 8px;
+        }
+
+        .example {
+            font-size: 17px;
+            font-family: 'Courier New', Courier, monospace;
+            font-weight: bold;
+        }
+
+        /* .input {
+            font-size: 18px;
+            font-weight: bold;
+        } */
+
+        pre code {
+            font-size: 15px;
+            font-weight: 100;
+        }
+
+        b {
+            font-size: 18px;
+        }
+
+        h2,
+        p,
+        pre {
+            margin: 14px;
+        }
+
+        .codeblock {
+            display: grid;
+            grid-template-columns: 1fr 11fr;
+        }
+
+        var {
+            color: blueviolet;
+        }
+
+        samp {
+            border: 1px solid gray;
+            padding: 3px;
+            border-radius: 5px;
+            background-color: rgb(26, 21, 21);
+        }
+
+        .bi-lock {
+            color: lightyellow;
+            border: 1px solid goldenrod;
+            padding: 5px;
+            border-radius: 10px;
+            margin-left: 20px;
+        }
+
+        .btn-1 {
+            color: gray;
+            margin-left: 30px;
+            border: 1px solid gray;
+            padding: 5px;
+            border-radius: 10px;
+        }
+
+        .comments {
+            color: lightgreen;
+        }
+
+        .footer-screen-1 {
+            position: sticky;
+            bottom: 0px;
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            /* margin-right: 10px;
+            margin-left: 10px; */
+            background-color: white;
+            color: black;
+        }
+
+        .footer-screen-1 span {
+            margin: 3px;
+        }
+
+        .button {
+            margin-top: 5px;
+        }
+
+        .bi-plus-lg {
+            margin: 10px;
+            padding: 5px;
+        }
+
+        .result-show {
+            margin-top: 10px;
+            margin-left: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="row-1">
+            <span class="bi bi-sign-intersection-side"></span>
+            <span class="bi bi-filetype-js"></span>
+            <span class="30days">30 Days Of JavaScript</span>
+            <span class="bi bi-chevron-left"></span>
+            <span class="bi bi-chevron-right"></span>
+            <span class="bi bi-shuffle"></span>
+
+        </div>
+
+        <div class="row-2">
+            <span class="bi bi-bug"></span>
+            <span class="bi bi-play-fill"></span>
+            <span class="submit">
+                <span class="bi bi-cloud-arrow-up"></span>
+                Submit
+            </span>
+            <span class="bi bi-sticky"></span>
+            <span class="bi bi-stars"></span>
+
+        </div>
+
+        <div class="row-3">
+            <span class="bi bi-grid"></span>
+            <span class="bi bi-gear"></span>
+            <span class="bi bi-stopwatch"></span>
+            <span class="login">Register</span><span class="login">Or</span><span class="login">Log in</span>
+            <span class="premium">Premium</span>
+        </div>
+    </header>
+
+    <div class="fullscreen">
+        <div class="screen-1">
+            <div class="body-header-1">
+                <div>
+                    <span class="bi bi-file-text"></span>
+                    <span class="description">Description
+                        <span class="bline">|</span>
+                    </span>
+
+                    <span class="bi bi-book"></span>
+                    <span class="editorial">Editorial
+                        <span class="bline">|</span>
+
+                    </span>
+
+                    <span class="bi bi-flask"></span>
+                    <span class="solutions">Solutions
+                        <span class="bline">|</span>
+
+                    </span>
+
+                    <span class="bi bi-clock-history"></span>
+                    <span class="submissions">Submissions</span>
+                </div>
+
+                <div>
+                    <span class="bi bi-fullscreen"></span>
+                    <span class="bi bi-chevron-left"></span>
+                </div>
+            </div>
+
+            <h2>2667. Create Hello World Function</h2>
+
+            <span class="btn-1">Easy</span>
+            <span class="bi bi-lock">Companies</span>
+
+            <p>Write a function <samp>createHelloWorld</samp>. It should return a new function that always returns
+                <samp>"Hello World"</samp>.
+            </p>
+
+            <pre>
+                <code>
+<span class="example">Example 1:</span>
+
+    <b>Input:</b> args = []
+    <b>Output:</b> "Hello World"
+    <b>Explanation:</b>
+    const f = createHelloWorld();
+    f(); // "Hello World"
+
+    The function returned by createHelloWorld should always return "Hello World".
+<span class="example">Example 2:</span>
+
+    <b>Input:</b> args = [{},null,42]
+    <b>Output:</b> "Hello World"
+    <b>Explanation:</b>
+    const f = <var>createHelloWorld()</var>;
+    f({}, null, 42); // "Hello World"
+
+
+        Any arguments could be passed to the function but it should still always
+            return "Hello World".
+        </code>
+        </pre>
+
+            <footer class="footer-screen-1">
+                <div>
+                    <span class="bi bi-hand-thumbs-up">
+                        <span>1.6k</span>
+                    </span>
+
+                    <span class="bi bi-hand-thumbs-down"></span>
+                    <span class="bi bi-chat">
+                        <span>283</span>
+                        <span style="color: gray;">|</span>
+                    </span>
+
+                    <span class="bi bi-star"></span>
+
+                    <span class="bi bi-box-arrow-up-right"></span>
+
+                    <span class="bi bi-question-circle"></span>
+                </div>
+
+                <div>
+                    <span><b class="dot">.</b> 16 Online</span>
+                </div>
+
+            </footer>
+
+        </div>
+
+
+        <div class="screen-2">
+            <div class="screen-2-1">
+                <div class="body-header-2">
+                    <div>
+                        <span class="bi bi-code-slash"></span>
+                        <span class="code">Code</span>
+                    </div>
+
+                    <div>
+                        <span class="bi bi-fullscreen"></span>
+                        <span class="bi bi-chevron-up"></span>
+                    </div>
+                </div>
+                <div class="body-header-2">
+                    <div class="body-h-2-1"><span>JavaScript
+                            <span class="bi bi-chevron-down"></span>
+                        </span>
+                        <span>Auto</span>
+                    </div>
+
+                    <div class="body-h-2-1">
+                        <span class="bi bi-bookmark"></span>
+                        <span class="bi bi-braces"></span>
+                        <span class="bi bi-arrow-counterclockwise"></span>
+                        <span class="bi bi-arrows-angle-expand"></span>
+                    </div>
+                </div>
+
+                <div class="codeblock">
+                    <div>
+                        <ol>
+                            <li></li>
+                            <li></li>
+                            <li></li>
+                            <li></li>
+                            <li></li>
+                            <li></li>
+                            <li></li>
+                            <li></li>
+                            <li></li>
+                            <li></li>
+                            <li></li>
+                            <li></li>
+                            <li></li>
+                            <li></li>
+                            <li></li>
+                            <li></li>
+                            <li></li>
+                            <li></li>
+                            <li></li>
+                            <li></li>
+                            <li></li>
+                            <li></li>
+                            <li></li>
+                            <li></li>
+                            <li></li>
+                            <li></li>
+                        </ol>
+                    </div>
+
+                    <div>
+                        <pre>
+                    <code>
+                        /**
+ * @return {Function}
+ */
+var <var>createHelloWorld</var> = function() {
+    
+    return function(...args) {
+        
+    }
+};
+
+<div class="comments">/**
+ * const f = createHelloWorld();
+ * f(); // "Hello World"
+ */
+</div>
+                    </code>
+                </pre>
+
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="screen-2-2">
+                <div class="body-header-2">
+                    <div>
+                        <span class="bi bi-check2-square">
+                            <span>Testcase</span>
+                        </span>
+                        <span class="line">|</span>
+                        <span class="bi bi-chevron-right">
+                            <span>_Test Result</span>
+                        </span>
+                    </div>
+                    <div>
+                        <span class="bi bi-fullscreen"></span>
+                        <span class="bi bi-chevron-up"></span>
+                    </div>
+                </div>
+                <div class="button">
+                    <span class="btn-1">Case-1</span>
+                    <span class="btn-1">Case-2</span>
+                    <span class="bi bi-plus-lg"></span>
+                </div>
+                <div class="result-show">
+                    args=<br>
+                    <span>[ ]</span>
+                    <input type="text" placeholder="result-show">
+                </div>
+                <div class="footer-screen-1">
+                    <span class="bi bi-code-slash">
+                        <span>Source</span>
+                    </span>
+                    <span class="bi bi-question-circle"></span>
+                </div>
+            </div>
+        </div>
+</body>
+
+</html>
